@@ -593,9 +593,9 @@ window.loadLigandPose = function (pdbId, molId, customPosePath) {
     candidateUrls.push(customPosePath.trim());
   }
   candidateUrls.push(
-    `assets/docked_poses/${id}/${id}_${molId}.pdbqt`,
-    `assets/docked_poses/${id}/${molId}.pdbqt`,
-    `assets/docked_poses/${id}/${id}_${molId}_out.pdbqt`
+    `assets/docked_poses/${id}/${molId}_docked.pdbqt`,
+    `assets/docked_poses/${id}/${id}_${molId}_docked.pdbqt`,
+    `assets/docked_poses/${id}/${molId}.pdbqt`
   );
 
   // 依次尝试加载本地对接姿态
