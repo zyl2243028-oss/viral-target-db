@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViralDB — 病毒靶点与抗病毒药物分子数据库 (RdRp 本地直开版)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://3Dmol.csb.pitt.edu/build/3Dmol-min.js"></script>
+  <style>
+    body { background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif; }
+    .navbar-custom { background-color: #0b2545; }
+    .navbar-custom .nav-link, .navbar-custom .navbar-brand { color: #ffffff; font-size: 0.95rem; }
+    .navbar-custom .nav-link:hover { color: #64dfdf; }
+    .dropdown-submenu { position: relative; }
+    .dropdown-submenu > .dropdown-menu { top: 0; left: 100%; margin-top: -6px; display: none; }
+    .dropdown-submenu:hover > .dropdown-menu { display: block; }
+    .btn-teal { background-color: #0f766e; color: #fff; border: none; }
+    .btn-teal:hover { background-color: #0d9488; color: #fff; }
+    .family-tab .nav-link { color: #1e40af; font-size: 0.84rem; padding: 0.45rem 0.65rem; }
+    .family-tab .nav-link.active { font-weight: 600; color: #0b2545; border-bottom: 2px solid #0f766e; background: #fff; }
+    .table td, .table th { vertical-align: middle; text-align: center; }
+    #viewer3d { width: 100%; height: 350px; position: relative; border: 1px solid #e2e8f0; border-radius: 6px; background: #fff; }
+    .smiles-cell { max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pdb-thumb { height: 80px; border-radius: 4px; object-fit: contain; background: #fff; }
+    .mol-svg { max-width: 150px; max-height: 85px; }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航栏 -->
+  <nav class="navbar navbar-expand-lg navbar-custom px-3">
+    <a class="navbar-brand fw-bold" href="#">ViralDB</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Browse</a>
+          <ul class="dropdown-menu">
+            <li class="dropdown-submenu">
+              <a class="dropdown-item dropdown-toggle" href="#">Virus Target List</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item active" href="#">RdRp</a></li>
+                <li><a class="dropdown-item" href="#" onclick="alert('待接入 Envelope 数据')">Envelope</a></li>
+                <li><a class="dropdown-item" href="#" onclick="alert('待接入 Helicase (29 targets) 数据')">Helicase</a></li>
+                <li><a class="dropdown-item" href="#" onclick="alert('待接入 Capsid 数据')">Capsid</a></li>
+                <li><a class="dropdown-item" href="#" onclick="alert('待接入 3CL 数据')">3CL</a></li>
+                <li><a class="dropdown-item" href="#" onclick="alert('待接入 Cap-snatching Endonuclease 数据')">Cap-snatching Endonuclease</a></li>
+              </ul>
+            </li>
+            <li><a class="dropdown-item" href="#">Drug Molecule List</a></li>
+            <li><a class="dropdown-item" href="#">Docking Results</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="#">Search</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Repository</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+      </ul>
+      <div class="d-flex">
+        <input id="globalSearch" class="form-control form-control-sm me-2" type="search" placeholder="搜索 PDB ID / 病毒 / 分子..." style="width: 240px;" oninput="renderTable()">
+        <button class="btn btn-teal btn-sm" onclick="renderTable()">Search</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div>
+        <h3 class="fw-bold text-dark mb-1">Browse Virus Targets &amp; Antiviral Molecules (RdRp)</h3>
+        <p class="text-muted small mb-0">
+          Ten high-risk viral families: Coronaviridae, Flaviviridae, Arenaviridae, Filoviridae, Hantaviridae, Orthomyxoviridae, Nairoviridae, Togaviridae, Paramyxoviridae, and Phenuiviridae.
+        </p>
+      </div>
+      <div>
+        <label class="btn btn-outline-primary btn-sm mb-0">
+          导入完整 CSV 自动更新表格
+          <input type="file" id="csvUpload" accept=".csv" hidden onchange="handleCsvUpload(event)">
+        </label>
+      </div>
+    </div>
+
+    <div class="alert alert-info py-2 small mb-3" id="statusBar">
+      当前已内置 <code>1C2P</code> 示例数据，支持<strong>直接双击打开</strong>。点击右上角 <strong>「导入完整 CSV 自动更新表格」</strong> 选择 <code>RCSB_55_Final_With_Tax.csv</code>（或 <code>RCSB_DrugCLIP_and_Vina_Final_Summary.csv</code>），会自动识别 <strong>Family / Virus_Name</strong> 并按 10 个病毒科分类。
+    </div>
+
+    <!-- 10 个高风险病毒科分类标签页 -->
+    <ul class="nav nav-tabs family-tab mb-3" id="familyTabs"></ul>
+
+    <!-- 数据表 -->
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-3">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Item No.</th>
+              <th>Protein 3D Structure</th>
+              <th>Virus Name / Family</th>
+              <th>PDB / Pocket ID</th>
+              <th>Top Drug Molecule</th>
+              <th>Best Vina (kcal/mol)</th>
+              <th>Num. of Hits</th>
+              <th>Screening Data</th>
+            </tr>
+          </thead>
+          <tbody id="targetTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 详情弹窗 -->
+  <div class="modal fade" id="recordModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="modalTitle">Target Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row mb-3">
+            <div class="col-md-5">
+              <div id="viewer3d"></div>
+              <div class="d-flex justify-content-between mt-1">
+                <small class="text-muted" id="viewerStatus">正在加载 3D 结构...</small>
+                <small class="text-muted">鼠标拖拽旋转 / 滚轮缩放</small>
+              </div>
+            </div>
+            <div class="col-md-7">
+              <h6>Screening Hits (DrugCLIP Z-score &amp; AutoDock Vina Affinity)</h6>
+              <div style="max-height: 330px; overflow-y: auto;">
+                <table class="table table-sm table-striped">
+                  <thead>
+                    <tr><th>Rank</th><th>Mol ID</th><th>DrugCLIP</th><th>Vina (kcal/mol)</th><th>SMILES</th></tr>
+                  </thead>
+                  <tbody id="modalHitsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const FAMILIES = [
+      "All", "Coronaviridae", "Flaviviridae", "Arenaviridae", "Filoviridae",
+      "Hantaviridae", "Orthomyxoviridae", "Nairoviridae", "Togaviridae",
+      "Paramyxoviridae", "Phenuiviridae", "Other"
+    ];
+
+    // 内置示例数据（双击即可直接预览）
+    let allData = [
+      {
+        pdb_id: "1C2P",
+        pocket: "pocket38",
+        virus_name: "Viral RdRp (1C2P)",
+        family: "Other",
+        hits: [
+          { rank: 1, mol_id: "HIT106137913", smiles: "CC(=O)N[C@H](CC(C)C)C(=O)[O-]", drugclip_score: 5.0, vina_affinity: -4.613 },
+          { rank: 2, mol_id: "HIT102952555", smiles: "CC[C@H](C)[C@H](NC(=O)C[NH3+])C(=O)[O-]", drugclip_score: 4.9453, vina_affinity: -4.972 },
+          { rank: 3, mol_id: "HIT101728970", smiles: "CC(C)[C@H]([NH3+])CC(=O)[O-]", drugclip_score: 4.8906, vina_affinity: -4.514 },
+          { rank: 4, mol_id: "HIT105328796", smiles: "CP(=O)([O-])[C@H](c1cccc(Cl)c1)C(F)(F)F", drugclip_score: 4.8633, vina_affinity: -6.403 },
+          { rank: 5, mol_id: "HIT100046168", smiles: "O=C([O-])CP(=S)(c1ccccc1)c1ccccc1", drugclip_score: 4.8125, vina_affinity: -6.476 },
+          { rank: 6, mol_id: "HIT106119295", smiles: "CC(C)C[NH2+]CC(=O)[O-]", drugclip_score: 4.7969, vina_affinity: -3.886 },
+          { rank: 7, mol_id: "HIT100679415", smiles: "CC(C)C[C@H](C(=O)[O-])n1cccc1", drugclip_score: 4.7812, vina_affinity: -4.945 },
+          { rank: 8, mol_id: "HIT100315871", smiles: "CC(C)C[C@H](C[NH3+])CC(=O)[O-]", drugclip_score: 4.7656, vina_affinity: -4.537 },
+          { rank: 9, mol_id: "HIT100793912", smiles: "Cc1ccc(S(=O)(=O)[O-])cc1C(C)C", drugclip_score: 4.6875, vina_affinity: -5.918 }
+        ]
+      }
+    ];
+
+    let currentFamily = "All";
+
+    function parseCsvLine(line) {
+      const result = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          result.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur);
+      return result;
+    }
+
+    function parseCsvText(text, sourceName) {
+      const rows = text.split(/\r?\n/).filter(r => r.trim());
+      if (rows.length < 2) return;
+
+      const header = parseCsvLine(rows[0]).map(h => h.trim());
+      const hasHeader = header.some(h => ["pdb_id", "target_id"].includes(h.toLowerCase()));
+      const startIdx = hasHeader ? 1 : 0;
+
+      const colIdx = (names, fallback) => {
+        if (!hasHeader) return fallback;
+        for (const n of names) {
+          const i = header.findIndex(h => h.toLowerCase() === n.toLowerCase());
+          if (i >= 0) return i;
+        }
+        return fallback;
+      };
+
+      const iPdb    = colIdx(["PDB_ID", "Target_ID"], 0);
+      const iFam    = colIdx(["Family", "Taxonomy", "Tax"], -1);
+      const iVirus  = colIdx(["Virus_Name", "Organism"], -1);
+      const iPocket = colIdx(["Selected_Pocket", "Pocket"], 1);
+      const iRank   = colIdx(["Rank"], 2);
+      const iMol    = colIdx(["Mol_ID"], 3);
+      const iSmi    = colIdx(["SMILES"], 4);
+      const iDc     = colIdx(["DrugCLIP_Score"], 5);
+      const iVina   = colIdx(["Vina_Affinity_kcal_mol", "Vina"], 6);
+
+      const map = {};
+      for (let i = startIdx; i < rows.length; i++) {
+        const cols = parseCsvLine(rows[i]);
+        if (cols.length < 6) continue;
+        const pdb = (cols[iPdb] || "").trim().toUpperCase();
+        if (!pdb) continue;
+
+        const family = (iFam >= 0 && cols[iFam] && cols[iFam].trim()) ? cols[iFam].trim() : "Other";
+        const virus  = (iVirus >= 0 && cols[iVirus] && cols[iVirus].trim()) ? cols[iVirus].trim() : `Viral RdRp (${pdb})`;
+        const pocket = (cols[iPocket] || "").trim();
+        const rank   = parseInt(cols[iRank]) || 0;
+        const mol_id = (cols[iMol] || "").trim();
+        const smiles = (cols[iSmi] || "").trim();
+        const dc     = parseFloat(cols[iDc]);
+        const vina   = parseFloat(cols[iVina]);
+
+        if (!map[pdb]) {
+          map[pdb] = { pdb_id: pdb, pocket, virus_name: virus, family, hits: [] };
+        }
+        map[pdb].hits.push({
+          rank, mol_id, smiles,
+          drugclip_score: isNaN(dc) ? null : dc,
+          vina_affinity: isNaN(vina) ? null : vina
+        });
+      }
+
+      allData = Object.values(map).map(d => {
+        d.hits.sort((a, b) => a.rank - b.rank);
+        return d;
+      });
+
+      document.getElementById("statusBar").innerHTML =
+        `已成功解析 <strong>${sourceName}</strong>：共加载 <strong>${allData.length}</strong> 个靶点（自动识别 <strong>Family / Virus_Name</strong> 并支持 3D 弹窗与单靶点 CSV 下载）。`;
+      initTabs();
+      renderTable();
+    }
+
+    function initTabs() {
+      const ul = document.getElementById("familyTabs");
+      ul.innerHTML = "";
+      FAMILIES.forEach((fam, idx) => {
+        const li = document.createElement("li");
+        li.className = "nav-item";
+        const count = fam === "All" ? allData.length : allData.filter(d => d.family.toLowerCase() === fam.toLowerCase()).length;
+        const label = fam === "All" ? `0. All (${count})` : `${idx}. ${fam}${count ? ' (' + count + ')' : ''}`;
+        li.innerHTML = `<a class="nav-link ${fam === currentFamily ? 'active' : ''}" href="#" onclick="selectFamily('${fam}', this)">${label}</a>`;
+        ul.appendChild(li);
+      });
+    }
+
+    function selectFamily(fam, el) {
+      currentFamily = fam;
+      document.querySelectorAll("#familyTabs .nav-link").forEach(a => a.classList.remove("active"));
+      el.classList.add("active");
+      renderTable();
+    }
+
+    function renderTable() {
+      const kw = document.getElementById("globalSearch").value.trim().toLowerCase();
+      const tbody = document.getElementById("targetTableBody");
+      tbody.innerHTML = "";
+
+      const filtered = allData.filter(d => {
+        const matchFam = (currentFamily === "All") || (d.family.toLowerCase() === currentFamily.toLowerCase());
+        const top1 = d.hits[0]?.mol_id || "";
+        const matchKw = !kw ||
+          d.pdb_id.toLowerCase().includes(kw) ||
+          d.virus_name.toLowerCase().includes(kw) ||
+          d.family.toLowerCase().includes(kw) ||
+          top1.toLowerCase().includes(kw);
+        return matchFam && matchKw;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-muted py-4">当前分类或搜索条件下暂无数据。</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((d, i) => {
+        const top1 = d.hits[0] || {};
+        const validVina = d.hits.map(h => h.vina_affinity).filter(v => v !== null);
+        const bestVinaStr = validVina.length ? Math.min(...validVina).toFixed(3) : "-";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${i + 1}</td>
+          <td>
+            <img src="assets/pdb_thumbs/${d.pdb_id}.png"
+                 onerror="this.onerror=null; this.src='https://cdn.rcsb.org/images/structures/${d.pdb_id.toLowerCase()}_assembly-1.jpeg';"
+                 class="pdb-thumb" alt="${d.pdb_id}">
+          </td>
+          <td>
+            <div class="fw-semibold">${d.virus_name}</div>
+            <span class="badge bg-light text-primary border mt-1">${d.family}</span>
+          </td>
+          <td>
+            <span class="badge bg-secondary">${d.pdb_id}</span><br>
+            <small class="text-muted">${d.pocket}</small>
+          </td>
+          <td>
+            <img src="data/mol_svg/${d.pdb_id}_${top1.mol_id}.svg"
+                 onerror="this.style.display='none'"
+                 class="mol-svg" alt="${top1.mol_id}"><br>
+            <div class="fw-semibold small">${top1.mol_id || '-'}</div>
+            <div class="text-muted" style="font-size: 0.72rem;">DrugCLIP: ${top1.drugclip_score ?? '-'}</div>
+            <button class="btn btn-teal btn-sm mt-1" onclick="openModal('${d.pdb_id}')">Display full record</button>
+          </td>
+          <td class="fw-semibold text-success">${bestVinaStr}</td>
+          <td>${d.hits.length}</td>
+          <td>
+            <button class="btn btn-success btn-sm" onclick="downloadTargetCsv('${d.pdb_id}')">⬇ RdRp-${d.pdb_id}.csv</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openModal(pdbId) {
+      const target = allData.find(d => d.pdb_id === pdbId);
+      if (!target) return;
+      document.getElementById("modalTitle").innerText = `${target.virus_name} — ${target.pdb_id} (${target.pocket})`;
+
+      const tbody = document.getElementById("modalHitsBody");
+      tbody.innerHTML = target.hits.map(h => `
+        <tr>
+          <td>${h.rank}</td>
+          <td><code>${h.mol_id}</code></td>
+          <td>${h.drugclip_score ?? '-'}</td>
+          <td>${h.vina_affinity ?? '-'}</td>
+          <td class="text-start smiles-cell" title="${h.smiles}"><small>${h.smiles}</small></td>
+        </tr>
+      `).join("");
+
+      const modal = new bootstrap.Modal(document.getElementById("recordModal"));
+      modal.show();
+
+      const statusEl = document.getElementById("viewerStatus");
+      statusEl.innerText = "正在加载 3D 结构...";
+
+      setTimeout(() => {
+        const viewer = $3Dmol.createViewer("viewer3d", { backgroundColor: "white" });
+        $3Dmol.download("pdb:" + pdbId, viewer, { doAssembly: false }, function() {
+          viewer.setStyle({}, { cartoon: { color: "spectrum" } });
+          viewer.zoomTo();
+          viewer.render();
+          statusEl.innerText = `已加载 RCSB 在线结构 (${pdbId})`;
+        });
+      }, 300);
+    }
+
+    function downloadTargetCsv(pdbId) {
+      const target = allData.find(d => d.pdb_id === pdbId);
+      if (!target) return;
+      const lines = ["PDB_ID,Family,Virus_Name,Selected_Pocket,Rank,Mol_ID,SMILES,DrugCLIP_Score,Vina_Affinity_kcal_mol"];
+      target.hits.forEach(h => {
+        lines.push(`${target.pdb_id},"${target.family}","${target.virus_name}",${target.pocket},${h.rank},${h.mol_id},"${h.smiles}",${h.drugclip_score ?? ""},${h.vina_affinity ?? ""}`);
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `RdRp-${pdbId}.csv`;
+      a.click();
+    }
+
+    function handleCsvUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => parseCsvText(e.target.result, file.name);
+      reader.readAsText(file);
+    }
+
+    initTabs();
+    renderTable();
+  </script>
+</body>
+</html>
