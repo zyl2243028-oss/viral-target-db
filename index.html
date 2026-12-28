@@ -398,6 +398,41 @@
 
     initTabs();
     renderTable();
-  </script>
+  </script><!-- AUTO_LOAD_RDRP_55_START -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  fetch("data/rdrp_55.json")
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      if (!Array.isArray(data) || data.length === 0) return;
+
+      if (typeof allData !== "undefined") {
+        allData = data;
+      } else {
+        window.allData = data;
+      }
+
+      var alertBox = document.querySelector(".alert-info");
+      if (alertBox) {
+        alertBox.innerHTML = "已自动加载内置数据 <strong>data/rdrp_55.json</strong>：共加载 <strong>" + data.length + "</strong> 个靶点（支持 10 个病毒科筛选、3D 弹窗与单靶点 CSV 下载）。";
+      }
+
+      if (typeof updateCategoryCounts === "function") updateCategoryCounts();
+      if (typeof renderTabs === "function") renderTabs();
+      if (typeof filterData === "function") {
+        filterData();
+      } else if (typeof renderTable === "function") {
+        renderTable(data);
+      }
+    })
+    .catch(function (err) {
+      console.error("自动加载 data/rdrp_55.json 失败：", err);
+    });
+});
+</script>
+<!-- AUTO_LOAD_RDRP_55_END -->
 </body>
 </html>
