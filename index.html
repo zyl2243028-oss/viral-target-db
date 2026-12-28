@@ -617,7 +617,10 @@ window.loadLigandPose = function (pdbId, molId, customPosePath) {
       alert(`未在仓库找到 ${molId} 的对接结构文件，请确认已上传至 assets/docked_poses/${id}/`);
       return;
     }
-
+// 只取 Vina 打分最好的第一个构象 (MODEL 1)
+    if (poseText.includes("ENDMDL")) {
+      poseText = poseText.split("ENDMDL")[0] + "\nENDMDL\n";
+    }
     // 1. 清除上一个选中的药物模型和口袋高亮表面
     if (window.activeLigandModel) {
       viewer.removeModel(window.activeLigandModel);
