@@ -354,15 +354,15 @@
       document.getElementById("modalTitle").innerText = `${target.virus_name} — ${target.pdb_id} (${target.pocket})`;
 
       const tbody = document.getElementById("modalHitsBody");
-      tbody.innerHTML = target.hits.map(h => `
-        <tr>
-          <td>${h.rank}</td>
-          <td><code>${h.mol_id}</code></td>
-          <td>${h.drugclip_score ?? '-'}</td>
-          <td>${h.vina_affinity ?? '-'}</td>
-          <td class="text-start smiles-cell" title="${h.smiles}"><small>${h.smiles}</small></td>
-        </tr>
-      `).join("");
+     tbody.innerHTML = target.hits.map(h => `
+    <tr style="cursor: pointer;" onclick="loadLigandPose('${target.pdb_id}', '${h.mol_id}', '${h.docked_pose || ''}')">
+      <td>${h.rank}</td>
+      <td><code class="text-danger text-decoration-underline">${h.mol_id}</code></td>
+      <td>${h.drugclip_score ?? '-'}</td>
+      <td>${h.vina_affinity ?? '-'}</td>
+      <td class="text-start smiles-cell" title="${h.smiles}"><small>${h.smiles}</small></td>
+    </tr>
+  `).join("");
 
       const modal = new bootstrap.Modal(document.getElementById("recordModal"));
       modal.show();
@@ -372,6 +372,7 @@
 
       setTimeout(() => {
         const viewer = $3Dmol.createViewer("viewer3d", { backgroundColor: "white" });
+    window.recordViewer = viewer;
         $3Dmol.download("pdb:" + pdbId, viewer, { doAssembly: false }, function() {
           viewer.setStyle({}, { cartoon: { color: "spectrum" } });
           viewer.zoomTo();
@@ -571,6 +572,93 @@ window.openPdbViewer = function (pdbId) {
         });
       });
   }, 250);
+};
+</script>
+  <script>
+// 记录当前弹窗的 3Dmol viewer 实例、受体 model 和配体 model
+window.activeLigandModel = null;
+window.activePocketSurface = null;
+
+window.loadLigandPose = function (pdbId, molId, customPosePath) {
+  const id = String(pdbId).trim().toUpperCase();
+  const viewer = window.recordViewer || window.pdbModalViewer; // 自动兼容你原有的 viewer 变量名
+  if (!viewer) {
+    alert("3D 视图尚未初始化，请稍后再试。");
+    return;
+  }
+
+  // 构造对接姿态文件候选路径（优先使用 JSON/CSV 里的 docked_pose 路径）
+  const candidateUrls = [];
+  if (customPosePath && customPosePath.trim() !== "") {
+    candidateUrls.push(customPosePath.trim());
+  }
+  candidateUrls.push(
+    `assets/docked_poses/${id}/${id}_${molId}.pdbqt`,
+    `assets/docked_poses/${id}/${molId}.pdbqt`,
+    `assets/docked_poses/${id}/${id}_${molId}_out.pdbqt`
+  );
+
+  // 依次尝试加载本地对接姿态
+  (async () => {
+    let poseText = null;
+    let loadedUrl = "";
+    for (const url of candidateUrls) {
+      try {
+        const res = await fetch(url);
+        if (res.ok) {
+          poseText = await res.text();
+          loadedUrl = url;
+          break;
+        }
+      } catch (e) {}
+    }
+
+    if (!poseText) {
+      alert(`未在仓库找到 ${molId} 的对接结构文件，请确认已上传至 assets/docked_poses/${id}/`);
+      return;
+    }
+
+    // 1. 清除上一个选中的药物模型和口袋高亮表面
+    if (window.activeLigandModel) {
+      viewer.removeModel(window.activeLigandModel);
+      window.activeLigandModel = null;
+    }
+    if (window.activePocketSurface) {
+      viewer.removeSurface(window.activePocketSurface);
+      window.activePocketSurface = null;
+    }
+
+    // 2. 重置蛋白受体为浅灰/半透明卡通，突出结合口袋
+    viewer.setStyle({}, { cartoon: { color: "#cfd8dc", opacity: 0.75 } });
+
+    // 3. 加载药物配体（只取第一构象 model 1，用橙红色棍棒模型高亮）
+    const ligModel = viewer.addModel(poseText, "pdbqt", { keepH: true });
+    ligModel.setStyle({}, { stick: { colorscheme: "orangeCarbon", radius: 0.22 } });
+    window.activeLigandModel = ligModel;
+
+    // 4. 高亮药物周围 5 Å 内的蛋白残基作为“结合口袋”
+    const pocketSel = { within: { distance: 5.0, sel: { model: ligModel } } };
+    viewer.addStyle(pocketSel, {
+      stick: { colorscheme: "default", radius: 0.14 },
+      cartoon: { color: "#2b6cb0", opacity: 0.95 }
+    });
+    // 给结合口袋加上一层浅蓝色半透明表面
+    window.activePocketSurface = viewer.addSurface(
+      $3Dmol.SurfaceType.VDW,
+      { opacity: 0.35, color: "#90cdf4" },
+      pocketSel
+    );
+
+    // 5. 平滑聚焦到药物与结合口袋
+    viewer.zoomTo({ model: ligModel }, 600);
+    viewer.render();
+
+    // 6. 更新左下角状态提示
+    const statusEl = document.getElementById("pdbViewerStatus") || document.querySelector(".modal-body small");
+    if (statusEl) {
+      statusEl.textContent = `已加载 ${molId} 结合口袋（5 Å） | 来源：${loadedUrl}`;
+    }
+  })();
 };
 </script>
 </body>
