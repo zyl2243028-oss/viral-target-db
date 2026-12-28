@@ -1,0 +1,468 @@
+MODEL 1
+REMARK VINA RESULT:    -4.972      0.000      0.000
+REMARK INTER + INTRA:          -7.159
+REMARK INTER:                  -6.570
+REMARK INTRA:                  -0.588
+REMARK UNBOUND:                -0.588
+REMARK  Name = 
+REMARK  8 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CD1_1  and  CG1_2
+REMARK    2  A    between atoms: CG1_2  and  CB_3
+REMARK    3  A    between atoms: CB_3  and  CG2_4
+REMARK    4  A    between atoms: CB_3  and  CA_5
+REMARK    5  A    between atoms: CA_5  and  N_6
+REMARK    6  A    between atoms: CA_5  and  C_11
+REMARK    7  A    between atoms: C_7  and  CA_9
+REMARK    8  A    between atoms: CA_9  and  N_10
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  N   ILE A   2      -7.638  43.107 -14.153  1.00  0.00    +0.000 N 
+ATOM      2  C   GLY A   1      -6.513  42.935 -13.355  1.00  0.00    +0.000 C 
+ATOM      3  O   GLY A   1      -5.557  43.704 -13.324  1.00  0.00    +0.000 OA
+ATOM      4  H   ILE A   2      -8.366  42.420 -13.993  1.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   1   5
+ATOM      5  CA  ILE A   2      -8.269  44.466 -14.084  1.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C   ILE A   2      -9.775  44.306 -13.661  1.00  0.00    +0.000 C 
+ATOM      7  O   ILE A   2     -10.149  43.079 -13.578  1.00  0.00    +0.000 OA
+ATOM      8  OXT ILE A   2     -10.394  45.329 -13.294  1.00  0.00    +0.000 OA
+ENDBRANCH   5   6
+BRANCH   5   9
+ATOM      9  CB  ILE A   2      -8.037  45.224 -15.411  1.00  0.00    +0.000 C 
+ATOM     10  CG2 ILE A   2      -9.065  44.883 -16.495  1.00  0.00    +0.000 C 
+BRANCH   9  12
+ATOM     11  CD1 ILE A   2      -7.573  47.573 -16.461  1.00  0.00    +0.000 C 
+ATOM     12  CG1 ILE A   2      -7.860  46.749 -15.214  1.00  0.00    +0.000 C 
+ENDBRANCH   9  12
+ENDBRANCH   5   9
+ENDBRANCH   1   5
+BRANCH   2  13
+ATOM     13  CA  GLY A   1      -6.644  41.814 -12.322  1.00  0.00    +0.000 C 
+BRANCH  13  14
+ATOM     14  N   GLY A   1      -8.009  41.233 -12.387  1.00  0.00    +0.000 N 
+ATOM     15  H1  GLY A   1      -8.409  40.894 -11.515  1.00  0.00    +0.000 HD
+ATOM     16  H2  GLY A   1      -7.965  40.398 -13.044  1.00  0.00    +0.000 HD
+ATOM     17  H3  GLY A   1      -8.660  41.850 -12.886  1.00  0.00    +0.000 HD
+ENDBRANCH  13  14
+ENDBRANCH   2  13
+TORSDOF 6
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:    -4.937      2.392      3.655
+REMARK INTER + INTRA:          -7.112
+REMARK INTER:                  -6.486
+REMARK INTRA:                  -0.627
+REMARK UNBOUND:                -0.588
+REMARK  Name = 
+REMARK  8 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CD1_1  and  CG1_2
+REMARK    2  A    between atoms: CG1_2  and  CB_3
+REMARK    3  A    between atoms: CB_3  and  CG2_4
+REMARK    4  A    between atoms: CB_3  and  CA_5
+REMARK    5  A    between atoms: CA_5  and  N_6
+REMARK    6  A    between atoms: CA_5  and  C_11
+REMARK    7  A    between atoms: C_7  and  CA_9
+REMARK    8  A    between atoms: CA_9  and  N_10
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  N   ILE A   2     -10.000  44.980 -14.027  1.00  0.00    +0.000 N 
+ATOM      2  C   GLY A   1     -11.305  44.577 -14.287  1.00  0.00    +0.000 C 
+ATOM      3  O   GLY A   1     -12.111  45.217 -14.955  1.00  0.00    +0.000 OA
+ATOM      4  H   ILE A   2      -9.448  44.293 -13.526  1.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   1   5
+ATOM      5  CA  ILE A   2      -9.213  45.413 -15.227  1.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C   ILE A   2      -8.200  44.272 -15.609  1.00  0.00    +0.000 C 
+ATOM      7  O   ILE A   2      -7.952  43.470 -14.636  1.00  0.00    +0.000 OA
+ATOM      8  OXT ILE A   2      -7.878  44.150 -16.812  1.00  0.00    +0.000 OA
+ENDBRANCH   5   6
+BRANCH   5   9
+ATOM      9  CB  ILE A   2      -8.574  46.797 -14.970  1.00  0.00    +0.000 C 
+ATOM     10  CG2 ILE A   2      -7.207  46.719 -14.281  1.00  0.00    +0.000 C 
+BRANCH   9  12
+ATOM     11  CD1 ILE A   2      -7.232  47.837 -16.957  1.00  0.00    +0.000 C 
+ATOM     12  CG1 ILE A   2      -8.560  47.700 -16.226  1.00  0.00    +0.000 C 
+ENDBRANCH   9  12
+ENDBRANCH   5   9
+ENDBRANCH   1   5
+BRANCH   2  13
+ATOM     13  CA  GLY A   1     -11.611  43.138 -13.865  1.00  0.00    +0.000 C 
+BRANCH  13  14
+ATOM     14  N   GLY A   1     -10.407  42.536 -13.236  1.00  0.00    +0.000 N 
+ATOM     15  H1  GLY A   1      -9.545  43.074 -13.280  1.00  0.00    +0.000 HD
+ATOM     16  H2  GLY A   1     -10.217  41.617 -13.736  1.00  0.00    +0.000 HD
+ATOM     17  H3  GLY A   1     -10.601  42.211 -12.282  1.00  0.00    +0.000 HD
+ENDBRANCH  13  14
+ENDBRANCH   2  13
+TORSDOF 6
+ENDMDL
+MODEL 3
+REMARK VINA RESULT:    -4.837      1.909      2.822
+REMARK INTER + INTRA:          -6.981
+REMARK INTER:                  -6.320
+REMARK INTRA:                  -0.661
+REMARK UNBOUND:                -0.588
+REMARK  Name = 
+REMARK  8 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CD1_1  and  CG1_2
+REMARK    2  A    between atoms: CG1_2  and  CB_3
+REMARK    3  A    between atoms: CB_3  and  CG2_4
+REMARK    4  A    between atoms: CB_3  and  CA_5
+REMARK    5  A    between atoms: CA_5  and  N_6
+REMARK    6  A    between atoms: CA_5  and  C_11
+REMARK    7  A    between atoms: C_7  and  CA_9
+REMARK    8  A    between atoms: CA_9  and  N_10
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  N   ILE A   2      -8.450  43.984 -12.751  1.00  0.00    +0.000 N 
+ATOM      2  C   GLY A   1      -9.523  43.377 -12.108  1.00  0.00    +0.000 C 
+ATOM      3  O   GLY A   1     -10.610  43.912 -11.914  1.00  0.00    +0.000 OA
+ATOM      4  H   ILE A   2      -7.657  43.370 -12.898  1.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   1   5
+ATOM      5  CA  ILE A   2      -8.774  44.633 -14.063  1.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C   ILE A   2      -7.908  43.961 -15.191  1.00  0.00    +0.000 C 
+ATOM      7  O   ILE A   2      -7.058  43.112 -14.735  1.00  0.00    +0.000 OA
+ATOM      8  OXT ILE A   2      -8.226  44.174 -16.382  1.00  0.00    +0.000 OA
+ENDBRANCH   5   6
+BRANCH   5   9
+ATOM      9  CB  ILE A   2      -8.621  46.168 -13.945  1.00  0.00    +0.000 C 
+ATOM     10  CG2 ILE A   2      -7.188  46.657 -14.179  1.00  0.00    +0.000 C 
+BRANCH   9  12
+ATOM     11  CD1 ILE A   2      -9.151  47.644 -16.037  1.00  0.00    +0.000 C 
+ATOM     12  CG1 ILE A   2      -9.663  46.945 -14.785  1.00  0.00    +0.000 C 
+ENDBRANCH   9  12
+ENDBRANCH   5   9
+ENDBRANCH   1   5
+BRANCH   2  13
+ATOM     13  CA  GLY A   1      -9.335  41.881 -11.852  1.00  0.00    +0.000 C 
+BRANCH  13  14
+ATOM     14  N   GLY A   1      -8.027  41.441 -12.403  1.00  0.00    +0.000 N 
+ATOM     15  H1  GLY A   1      -7.207  41.590 -11.820  1.00  0.00    +0.000 HD
+ATOM     16  H2  GLY A   1      -7.864  41.987 -13.300  1.00  0.00    +0.000 HD
+ATOM     17  H3  GLY A   1      -8.069  40.478 -12.757  1.00  0.00    +0.000 HD
+ENDBRANCH  13  14
+ENDBRANCH   2  13
+TORSDOF 6
+ENDMDL
+MODEL 4
+REMARK VINA RESULT:    -4.601      2.547      4.298
+REMARK INTER + INTRA:          -6.668
+REMARK INTER:                  -6.051
+REMARK INTRA:                  -0.617
+REMARK UNBOUND:                -0.588
+REMARK  Name = 
+REMARK  8 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CD1_1  and  CG1_2
+REMARK    2  A    between atoms: CG1_2  and  CB_3
+REMARK    3  A    between atoms: CB_3  and  CG2_4
+REMARK    4  A    between atoms: CB_3  and  CA_5
+REMARK    5  A    between atoms: CA_5  and  N_6
+REMARK    6  A    between atoms: CA_5  and  C_11
+REMARK    7  A    between atoms: C_7  and  CA_9
+REMARK    8  A    between atoms: CA_9  and  N_10
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  N   ILE A   2      -8.995  45.975 -14.703  1.00  0.00    +0.000 N 
+ATOM      2  C   GLY A   1      -8.893  46.800 -15.818  1.00  0.00    +0.000 C 
+ATOM      3  O   GLY A   1      -8.156  46.587 -16.776  1.00  0.00    +0.000 OA
+ATOM      4  H   ILE A   2      -9.711  46.260 -14.045  1.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   1   5
+ATOM      5  CA  ILE A   2      -9.198  44.520 -15.000  1.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C   ILE A   2     -10.458  44.011 -14.209  1.00  0.00    +0.000 C 
+ATOM      7  O   ILE A   2     -11.556  44.545 -14.611  1.00  0.00    +0.000 OA
+ATOM      8  OXT ILE A   2     -10.309  43.053 -13.418  1.00  0.00    +0.000 OA
+ENDBRANCH   5   6
+BRANCH   5   9
+ATOM      9  CB  ILE A   2      -7.892  43.738 -14.728  1.00  0.00    +0.000 C 
+ATOM     10  CG2 ILE A   2      -7.150  43.330 -16.005  1.00  0.00    +0.000 C 
+BRANCH   9  12
+ATOM     11  CD1 ILE A   2      -5.702  43.695 -13.302  1.00  0.00    +0.000 C 
+ATOM     12  CG1 ILE A   2      -6.972  44.435 -13.698  1.00  0.00    +0.000 C 
+ENDBRANCH   9  12
+ENDBRANCH   5   9
+ENDBRANCH   1   5
+BRANCH   2  13
+ATOM     13  CA  GLY A   1      -9.954  47.902 -15.881  1.00  0.00    +0.000 C 
+BRANCH  13  14
+ATOM     14  N   GLY A   1     -11.179  47.455 -15.170  1.00  0.00    +0.000 N 
+ATOM     15  H1  GLY A   1     -12.036  47.972 -15.356  1.00  0.00    +0.000 HD
+ATOM     16  H2  GLY A   1     -10.990  47.547 -14.129  1.00  0.00    +0.000 HD
+ATOM     17  H3  GLY A   1     -11.322  46.442 -15.262  1.00  0.00    +0.000 HD
+ENDBRANCH  13  14
+ENDBRANCH   2  13
+TORSDOF 6
+ENDMDL
+MODEL 5
+REMARK VINA RESULT:    -4.589      3.229      4.995
+REMARK INTER + INTRA:          -6.653
+REMARK INTER:                  -6.367
+REMARK INTRA:                  -0.286
+REMARK UNBOUND:                -0.588
+REMARK  Name = 
+REMARK  8 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CD1_1  and  CG1_2
+REMARK    2  A    between atoms: CG1_2  and  CB_3
+REMARK    3  A    between atoms: CB_3  and  CG2_4
+REMARK    4  A    between atoms: CB_3  and  CA_5
+REMARK    5  A    between atoms: CA_5  and  N_6
+REMARK    6  A    between atoms: CA_5  and  C_11
+REMARK    7  A    between atoms: C_7  and  CA_9
+REMARK    8  A    between atoms: CA_9  and  N_10
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  N   ILE A   2     -11.507  45.101 -15.415  1.00  0.00    +0.000 N 
+ATOM      2  C   GLY A   1     -12.601  44.691 -14.661  1.00  0.00    +0.000 C 
+ATOM      3  O   GLY A   1     -12.617  43.697 -13.942  1.00  0.00    +0.000 OA
+ATOM      4  H   ILE A   2     -11.641  45.988 -15.887  1.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   1   5
+ATOM      5  CA  ILE A   2     -10.207  45.170 -14.672  1.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C   ILE A   2      -9.988  46.643 -14.165  1.00  0.00    +0.000 C 
+ATOM      7  O   ILE A   2     -10.561  47.522 -14.908  1.00  0.00    +0.000 OA
+ATOM      8  OXT ILE A   2      -9.451  46.807 -13.048  1.00  0.00    +0.000 OA
+ENDBRANCH   5   6
+BRANCH   5   9
+ATOM      9  CB  ILE A   2      -9.066  44.602 -15.547  1.00  0.00    +0.000 C 
+ATOM     10  CG2 ILE A   2      -8.867  45.365 -16.860  1.00  0.00    +0.000 C 
+BRANCH   9  12
+ATOM     11  CD1 ILE A   2      -7.706  43.254 -13.767  1.00  0.00    +0.000 C 
+ATOM     12  CG1 ILE A   2      -7.746  44.403 -14.765  1.00  0.00    +0.000 C 
+ENDBRANCH   9  12
+ENDBRANCH   5   9
+ENDBRANCH   1   5
+BRANCH   2  13
+ATOM     13  CA  GLY A   1     -13.740  45.711 -14.605  1.00  0.00    +0.000 C 
+BRANCH  13  14
+ATOM     14  N   GLY A   1     -14.898  45.208 -15.388  1.00  0.00    +0.000 N 
+ATOM     15  H1  GLY A   1     -15.613  45.886 -15.643  1.00  0.00    +0.000 HD
+ATOM     16  H2  GLY A   1     -15.380  44.468 -14.796  1.00  0.00    +0.000 HD
+ATOM     17  H3  GLY A   1     -14.596  44.655 -16.198  1.00  0.00    +0.000 HD
+ENDBRANCH  13  14
+ENDBRANCH   2  13
+TORSDOF 6
+ENDMDL
+MODEL 6
+REMARK VINA RESULT:    -4.509      2.636      4.351
+REMARK INTER + INTRA:          -6.547
+REMARK INTER:                  -5.937
+REMARK INTRA:                  -0.610
+REMARK UNBOUND:                -0.588
+REMARK  Name = 
+REMARK  8 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CD1_1  and  CG1_2
+REMARK    2  A    between atoms: CG1_2  and  CB_3
+REMARK    3  A    between atoms: CB_3  and  CG2_4
+REMARK    4  A    between atoms: CB_3  and  CA_5
+REMARK    5  A    between atoms: CA_5  and  N_6
+REMARK    6  A    between atoms: CA_5  and  C_11
+REMARK    7  A    between atoms: C_7  and  CA_9
+REMARK    8  A    between atoms: CA_9  and  N_10
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  N   ILE A   2     -10.432  44.788 -15.097  1.00  0.00    +0.000 N 
+ATOM      2  C   GLY A   1     -11.737  44.517 -14.703  1.00  0.00    +0.000 C 
+ATOM      3  O   GLY A   1     -12.127  43.429 -14.289  1.00  0.00    +0.000 OA
+ATOM      4  H   ILE A   2     -10.267  45.759 -15.335  1.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   1   5
+ATOM      5  CA  ILE A   2      -9.370  44.368 -14.126  1.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C   ILE A   2      -9.438  45.302 -12.863  1.00  0.00    +0.000 C 
+ATOM      7  O   ILE A   2      -9.436  44.651 -11.754  1.00  0.00    +0.000 OA
+ATOM      8  OXT ILE A   2      -9.319  46.535 -13.035  1.00  0.00    +0.000 OA
+ENDBRANCH   5   6
+BRANCH   5   9
+ATOM      9  CB  ILE A   2      -7.996  44.320 -14.833  1.00  0.00    +0.000 C 
+ATOM     10  CG2 ILE A   2      -7.117  43.150 -14.378  1.00  0.00    +0.000 C 
+BRANCH   9  12
+ATOM     11  CD1 ILE A   2      -7.201  43.505 -17.186  1.00  0.00    +0.000 C 
+ATOM     12  CG1 ILE A   2      -8.104  44.422 -16.373  1.00  0.00    +0.000 C 
+ENDBRANCH   9  12
+ENDBRANCH   5   9
+ENDBRANCH   1   5
+BRANCH   2  13
+ATOM     13  CA  GLY A   1     -12.630  45.755 -14.601  1.00  0.00    +0.000 C 
+BRANCH  13  14
+ATOM     14  N   GLY A   1     -11.830  46.972 -14.892  1.00  0.00    +0.000 N 
+ATOM     15  H1  GLY A   1     -10.823  46.903 -14.769  1.00  0.00    +0.000 HD
+ATOM     16  H2  GLY A   1     -12.165  47.734 -14.230  1.00  0.00    +0.000 HD
+ATOM     17  H3  GLY A   1     -12.073  47.376 -15.805  1.00  0.00    +0.000 HD
+ENDBRANCH  13  14
+ENDBRANCH   2  13
+TORSDOF 6
+ENDMDL
+MODEL 7
+REMARK VINA RESULT:    -4.389      1.480      2.246
+REMARK INTER + INTRA:          -6.388
+REMARK INTER:                  -5.745
+REMARK INTRA:                  -0.643
+REMARK UNBOUND:                -0.588
+REMARK  Name = 
+REMARK  8 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CD1_1  and  CG1_2
+REMARK    2  A    between atoms: CG1_2  and  CB_3
+REMARK    3  A    between atoms: CB_3  and  CG2_4
+REMARK    4  A    between atoms: CB_3  and  CA_5
+REMARK    5  A    between atoms: CA_5  and  N_6
+REMARK    6  A    between atoms: CA_5  and  C_11
+REMARK    7  A    between atoms: C_7  and  CA_9
+REMARK    8  A    between atoms: CA_9  and  N_10
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  N   ILE A   2      -8.386  43.173 -13.823  1.00  0.00    +0.000 N 
+ATOM      2  C   GLY A   1      -7.049  43.149 -13.443  1.00  0.00    +0.000 C 
+ATOM      3  O   GLY A   1      -6.239  44.037 -13.689  1.00  0.00    +0.000 OA
+ATOM      4  H   ILE A   2      -8.929  42.395 -13.467  1.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   1   5
+ATOM      5  CA  ILE A   2      -9.123  44.436 -13.492  1.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C   ILE A   2      -9.983  44.198 -12.197  1.00  0.00    +0.000 C 
+ATOM      7  O   ILE A   2     -10.152  42.953 -11.925  1.00  0.00    +0.000 OA
+ATOM      8  OXT ILE A   2     -10.266  45.189 -11.488  1.00  0.00    +0.000 OA
+ENDBRANCH   5   6
+BRANCH   5   9
+ATOM      9  CB  ILE A   2      -9.916  44.925 -14.726  1.00  0.00    +0.000 C 
+ATOM     10  CG2 ILE A   2      -9.154  44.757 -16.045  1.00  0.00    +0.000 C 
+BRANCH   9  12
+ATOM     11  CD1 ILE A   2     -12.493  45.361 -14.759  1.00  0.00    +0.000 C 
+ATOM     12  CG1 ILE A   2     -11.352  44.353 -14.787  1.00  0.00    +0.000 C 
+ENDBRANCH   9  12
+ENDBRANCH   5   9
+ENDBRANCH   1   5
+BRANCH   2  13
+ATOM     13  CA  GLY A   1      -6.694  42.018 -12.475  1.00  0.00    +0.000 C 
+BRANCH  13  14
+ATOM     14  N   GLY A   1      -7.859  41.110 -12.320  1.00  0.00    +0.000 N 
+ATOM     15  H1  GLY A   1      -7.935  40.338 -12.978  1.00  0.00    +0.000 HD
+ATOM     16  H2  GLY A   1      -8.735  41.700 -12.443  1.00  0.00    +0.000 HD
+ATOM     17  H3  GLY A   1      -7.964  40.791 -11.350  1.00  0.00    +0.000 HD
+ENDBRANCH  13  14
+ENDBRANCH   2  13
+TORSDOF 6
+ENDMDL
+MODEL 8
+REMARK VINA RESULT:    -4.333      2.840      4.239
+REMARK INTER + INTRA:          -6.314
+REMARK INTER:                  -5.696
+REMARK INTRA:                  -0.618
+REMARK UNBOUND:                -0.588
+REMARK  Name = 
+REMARK  8 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CD1_1  and  CG1_2
+REMARK    2  A    between atoms: CG1_2  and  CB_3
+REMARK    3  A    between atoms: CB_3  and  CG2_4
+REMARK    4  A    between atoms: CB_3  and  CA_5
+REMARK    5  A    between atoms: CA_5  and  N_6
+REMARK    6  A    between atoms: CA_5  and  C_11
+REMARK    7  A    between atoms: C_7  and  CA_9
+REMARK    8  A    between atoms: CA_9  and  N_10
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  N   ILE A   2     -10.933  46.076 -14.198  1.00  0.00    +0.000 N 
+ATOM      2  C   GLY A   1     -12.229  45.599 -14.032  1.00  0.00    +0.000 C 
+ATOM      3  O   GLY A   1     -12.824  44.902 -14.848  1.00  0.00    +0.000 OA
+ATOM      4  H   ILE A   2     -10.569  46.568 -13.390  1.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   1   5
+ATOM      5  CA  ILE A   2      -9.920  45.048 -14.601  1.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C   ILE A   2      -9.531  44.194 -13.340  1.00  0.00    +0.000 C 
+ATOM      7  O   ILE A   2      -9.206  44.913 -12.325  1.00  0.00    +0.000 OA
+ATOM      8  OXT ILE A   2      -9.728  42.959 -13.381  1.00  0.00    +0.000 OA
+ENDBRANCH   5   6
+BRANCH   5   9
+ATOM      9  CB  ILE A   2      -8.735  45.728 -15.324  1.00  0.00    +0.000 C 
+ATOM     10  CG2 ILE A   2      -8.292  44.994 -16.593  1.00  0.00    +0.000 C 
+BRANCH   9  12
+ATOM     11  CD1 ILE A   2      -7.905  47.971 -16.380  1.00  0.00    +0.000 C 
+ATOM     12  CG1 ILE A   2      -8.957  47.242 -15.556  1.00  0.00    +0.000 C 
+ENDBRANCH   9  12
+ENDBRANCH   5   9
+ENDBRANCH   1   5
+BRANCH   2  13
+ATOM     13  CA  GLY A   1     -12.801  45.816 -12.629  1.00  0.00    +0.000 C 
+BRANCH  13  14
+ATOM     14  N   GLY A   1     -11.863  46.646 -11.830  1.00  0.00    +0.000 N 
+ATOM     15  H1  GLY A   1     -12.111  47.623 -11.695  1.00  0.00    +0.000 HD
+ATOM     16  H2  GLY A   1     -10.928  46.638 -12.336  1.00  0.00    +0.000 HD
+ATOM     17  H3  GLY A   1     -11.617  46.192 -10.943  1.00  0.00    +0.000 HD
+ENDBRANCH  13  14
+ENDBRANCH   2  13
+TORSDOF 6
+ENDMDL
+MODEL 9
+REMARK VINA RESULT:    -4.282      2.352      2.690
+REMARK INTER + INTRA:          -6.248
+REMARK INTER:                  -5.897
+REMARK INTRA:                  -0.351
+REMARK UNBOUND:                -0.588
+REMARK  Name = 
+REMARK  8 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: CD1_1  and  CG1_2
+REMARK    2  A    between atoms: CG1_2  and  CB_3
+REMARK    3  A    between atoms: CB_3  and  CG2_4
+REMARK    4  A    between atoms: CB_3  and  CA_5
+REMARK    5  A    between atoms: CA_5  and  N_6
+REMARK    6  A    between atoms: CA_5  and  C_11
+REMARK    7  A    between atoms: C_7  and  CA_9
+REMARK    8  A    between atoms: CA_9  and  N_10
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  N   ILE A   2      -9.610  43.438 -14.190  1.00  0.00    +0.000 N 
+ATOM      2  C   GLY A   1     -10.145  43.112 -12.949  1.00  0.00    +0.000 C 
+ATOM      3  O   GLY A   1      -9.761  43.579 -11.881  1.00  0.00    +0.000 OA
+ATOM      4  H   ILE A   2     -10.100  43.020 -14.972  1.00  0.00    +0.000 HD
+ENDROOT
+BRANCH   1   5
+ATOM      5  CA  ILE A   2      -9.476  44.905 -14.464  1.00  0.00    +0.000 C 
+BRANCH   5   6
+ATOM      6  C   ILE A   2     -10.852  45.451 -14.994  1.00  0.00    +0.000 C 
+ATOM      7  O   ILE A   2     -11.448  44.633 -15.786  1.00  0.00    +0.000 OA
+ATOM      8  OXT ILE A   2     -11.302  46.503 -14.488  1.00  0.00    +0.000 OA
+ENDBRANCH   5   6
+BRANCH   5   9
+ATOM      9  CB  ILE A   2      -8.267  45.162 -15.393  1.00  0.00    +0.000 C 
+ATOM     10  CG2 ILE A   2      -7.797  43.910 -16.141  1.00  0.00    +0.000 C 
+BRANCH   9  12
+ATOM     11  CD1 ILE A   2      -7.587  47.591 -16.081  1.00  0.00    +0.000 C 
+ATOM     12  CG1 ILE A   2      -8.471  46.376 -16.330  1.00  0.00    +0.000 C 
+ENDBRANCH   9  12
+ENDBRANCH   5   9
+ENDBRANCH   1   5
+BRANCH   2  13
+ATOM     13  CA  GLY A   1     -11.429  42.283 -13.019  1.00  0.00    +0.000 C 
+BRANCH  13  14
+ATOM     14  N   GLY A   1     -11.092  40.837 -12.982  1.00  0.00    +0.000 N 
+ATOM     15  H1  GLY A   1     -11.763  40.217 -12.534  1.00  0.00    +0.000 HD
+ATOM     16  H2  GLY A   1     -10.182  40.740 -12.440  1.00  0.00    +0.000 HD
+ATOM     17  H3  GLY A   1     -10.816  40.488 -13.907  1.00  0.00    +0.000 HD
+ENDBRANCH  13  14
+ENDBRANCH   2  13
+TORSDOF 6
+ENDMDL

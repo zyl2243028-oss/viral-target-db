@@ -1,0 +1,387 @@
+MODEL 1
+REMARK VINA RESULT:    -4.613      0.000      0.000
+REMARK INTER + INTRA:          -6.115
+REMARK INTER:                  -5.691
+REMARK INTRA:                  -0.424
+REMARK UNBOUND:                -0.424
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1      -8.598  45.679 -14.152  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0      -6.891  42.452 -13.014  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0      -7.367  43.481 -14.004  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0      -7.258  43.305 -15.214  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1      -7.910  44.591 -13.422  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1      -8.186  44.591 -12.439  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1      -9.761  46.274 -13.279  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1      -9.834  45.875 -12.085  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1     -10.487  47.115 -13.902  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1      -7.602  46.780 -14.558  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1      -7.558  47.043 -16.078  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1      -7.988  48.483 -16.370  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1      -8.447  46.075 -16.862  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:    -4.563      2.030      3.378
+REMARK INTER + INTRA:          -6.054
+REMARK INTER:                  -5.775
+REMARK INTRA:                  -0.280
+REMARK UNBOUND:                -0.424
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1      -8.622  44.694 -15.010  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0     -11.587  42.790 -13.527  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0     -10.272  43.523 -13.504  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0      -9.605  43.608 -12.478  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1      -9.926  44.065 -14.709  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1     -10.390  43.775 -15.571  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1      -7.630  43.637 -15.617  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1      -7.005  42.911 -14.798  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1      -7.598  43.640 -16.891  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1      -8.799  45.888 -15.966  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1      -8.156  47.192 -15.449  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1      -7.445  47.913 -16.599  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1      -7.164  46.943 -14.312  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
+ENDMDL
+MODEL 3
+REMARK VINA RESULT:    -4.520      2.111      3.836
+REMARK INTER + INTRA:          -6.000
+REMARK INTER:                  -5.512
+REMARK INTRA:                  -0.488
+REMARK UNBOUND:                -0.424
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1      -9.762  45.908 -14.811  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0      -7.223  47.848 -16.909  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0      -7.727  47.100 -15.704  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0      -7.056  47.011 -14.680  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1      -8.965  46.552 -15.878  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1      -9.569  46.845 -16.647  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1     -11.220  46.495 -14.786  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1     -12.154  45.684 -14.543  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1     -11.268  47.749 -15.004  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1      -9.793  44.380 -14.999  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1      -8.822  43.625 -14.067  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1      -8.654  44.395 -12.755  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1      -7.450  43.405 -14.710  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
+ENDMDL
+MODEL 4
+REMARK VINA RESULT:    -4.516      1.733      3.739
+REMARK INTER + INTRA:          -5.996
+REMARK INTER:                  -5.613
+REMARK INTRA:                  -0.383
+REMARK UNBOUND:                -0.424
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1      -8.943  44.985 -14.774  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0     -12.756  45.258 -14.829  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0     -11.342  45.763 -14.722  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0     -11.100  46.933 -14.442  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1     -10.399  44.806 -14.967  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1     -10.639  43.814 -14.966  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1      -8.276  43.628 -14.347  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1      -8.755  43.057 -13.329  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1      -7.326  43.262 -15.112  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1      -8.286  45.536 -16.053  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1      -7.566  46.885 -15.844  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1      -7.224  47.069 -14.362  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1      -8.402  48.073 -16.326  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
+ENDMDL
+MODEL 5
+REMARK VINA RESULT:    -4.444      1.897      4.335
+REMARK INTER + INTRA:          -5.907
+REMARK INTER:                  -5.470
+REMARK INTRA:                  -0.437
+REMARK UNBOUND:                -0.424
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1      -8.967  45.548 -14.745  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0      -7.074  47.933 -17.057  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0      -8.261  47.412 -16.290  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0      -9.371  47.923 -16.405  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1      -7.967  46.352 -15.482  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1      -7.100  45.826 -15.594  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1      -8.488  44.056 -14.622  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1      -7.544  43.700 -15.378  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1      -9.121  43.388 -13.742  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1      -9.236  46.151 -13.355  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1     -10.712  46.541 -13.127  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1     -11.246  45.846 -11.871  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1     -11.600  46.188 -14.322  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
+ENDMDL
+MODEL 6
+REMARK VINA RESULT:    -4.437      1.944      4.188
+REMARK INTER + INTRA:          -5.898
+REMARK INTER:                  -5.539
+REMARK INTRA:                  -0.359
+REMARK UNBOUND:                -0.424
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1      -8.844  44.844 -14.205  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0      -7.645  47.833 -16.265  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0      -7.630  46.857 -15.119  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0      -6.858  46.991 -14.174  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1      -8.535  45.843 -15.251  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1      -9.300  45.902 -15.925  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1     -10.350  44.402 -14.296  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1     -11.098  45.092 -15.040  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1     -10.622  43.369 -13.602  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1      -7.911  43.625 -14.320  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1      -7.009  43.419 -13.085  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1      -5.553  43.727 -13.445  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1      -7.107  42.000 -12.521  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
+ENDMDL
+MODEL 7
+REMARK VINA RESULT:    -4.409      1.716      2.229
+REMARK INTER + INTRA:          -5.863
+REMARK INTER:                  -5.520
+REMARK INTRA:                  -0.344
+REMARK UNBOUND:                -0.424
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1      -9.548  44.577 -14.740  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0      -7.072  42.338 -12.878  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0      -7.586  43.161 -14.029  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0      -6.991  43.204 -15.101  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1      -8.743  43.830 -13.749  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1      -9.313  43.583 -12.940  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1     -11.070  44.211 -14.598  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1     -11.880  44.873 -15.303  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1     -11.291  43.258 -13.783  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1      -9.336  46.094 -14.584  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1      -8.045  46.608 -15.258  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1      -6.982  46.895 -14.194  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1      -8.286  47.868 -16.093  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
+ENDMDL
+MODEL 8
+REMARK VINA RESULT:    -4.331      2.347      3.927
+REMARK INTER + INTRA:          -5.767
+REMARK INTER:                  -5.271
+REMARK INTRA:                  -0.497
+REMARK UNBOUND:                -0.424
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1      -7.729  43.364 -13.421  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0     -11.136  41.971 -12.388  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0     -10.130  43.041 -12.716  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0     -10.392  44.232 -12.574  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1      -8.942  42.552 -13.178  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1      -8.694  41.568 -13.061  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1      -6.473  42.684 -12.766  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1      -5.409  43.360 -12.745  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1      -6.703  41.515 -12.314  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1      -7.509  43.579 -14.929  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1      -7.977  44.962 -15.430  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1      -7.834  45.997 -14.311  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1      -9.425  44.942 -15.927  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
+ENDMDL
+MODEL 9
+REMARK VINA RESULT:    -4.141      2.585      3.954
+REMARK INTER + INTRA:          -5.534
+REMARK INTER:                  -5.159
+REMARK INTRA:                  -0.374
+REMARK UNBOUND:                -0.424
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1     -10.486  45.986 -13.911  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0     -12.978  46.438 -11.048  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0     -11.693  45.999 -11.696  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0     -10.859  45.339 -11.083  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1     -11.565  46.409 -12.992  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1     -12.370  46.750 -13.520  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1     -10.835  44.602 -14.567  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1     -10.433  43.571 -13.963  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1     -11.512  44.703 -15.642  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1     -10.238  47.055 -14.991  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1      -8.743  47.279 -15.306  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1      -8.382  46.600 -16.630  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1      -7.829  46.754 -14.197  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
+ENDMDL

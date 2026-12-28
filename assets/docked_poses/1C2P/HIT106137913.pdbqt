@@ -1,0 +1,36 @@
+REMARK  Name = 
+REMARK  7 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C_1  and  C_2
+REMARK    2  A    between atoms: N_4  and  CA_5
+REMARK    3  A    between atoms: CA_5  and  CB_6
+REMARK    4  A    between atoms: CA_5  and  C_10
+REMARK    5  A    between atoms: CB_6  and  CG_7
+REMARK    6  A    between atoms: CG_7  and  CD1_8
+REMARK    7  A    between atoms: CG_7  and  CD2_9
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  CA  LEU A   1       0.557  -0.798   0.386  0.00  0.00    +0.000 C 
+ENDROOT
+BRANCH   1   5
+ATOM      2  C   UNK A   0       3.379   1.732   0.887  0.00  0.00    +0.000 C 
+ATOM      3  C   UNK A   0       2.180   1.125   0.209  0.00  0.00    +0.000 C 
+ATOM      4  O   UNK A   0       1.760   1.560  -0.859  0.00  0.00    +0.000 OA
+ATOM      5  N   LEU A   1       1.634   0.079   0.896  0.00  0.00    +0.000 N 
+ATOM      6  H   LEU A   1       2.147  -0.386   1.646  0.00  0.00    +0.000 HD
+ENDBRANCH   1   5
+BRANCH   1   7
+ATOM      7  C   LEU A   1       0.536  -2.156   1.176  0.00  0.00    +0.000 C 
+ATOM      8  O   LEU A   1      -0.357  -2.986   0.853  0.00  0.00    +0.000 OA
+ATOM      9  OXT LEU A   1       1.457  -2.252   2.051  0.00  0.00    +0.000 OA
+ENDBRANCH   1   7
+BRANCH   1  10
+ATOM     10  CB  LEU A   1      -0.809  -0.094   0.475  0.00  0.00    +0.000 C 
+BRANCH  10  11
+ATOM     11  CG  LEU A   1      -1.501   0.085  -0.893  0.00  0.00    +0.000 C 
+ATOM     12  CD1 LEU A   1      -2.733   0.982  -0.740  0.00  0.00    +0.000 C 
+ATOM     13  CD2 LEU A   1      -1.915  -1.250  -1.516  0.00  0.00    +0.000 C 
+ENDBRANCH  10  11
+ENDBRANCH   1  10
+TORSDOF 4
