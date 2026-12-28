@@ -310,11 +310,18 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${i + 1}</td>
-          <td>
-            <img src="assets/pdb_thumbs/${d.pdb_id}.png"
-                 onerror="this.onerror=null; this.src='https://cdn.rcsb.org/images/structures/${d.pdb_id.toLowerCase()}_assembly-1.jpeg';"
-                 class="pdb-thumb" alt="${d.pdb_id}">
-          </td>
+        <td class="text-center align-middle">
+  <img src="assets/pdb_thumbs/${d.pdb_id}.png" alt="${d.pdb_id}"
+       class="img-fluid rounded border bg-white p-1 mb-1"
+       style="max-width: 110px; max-height: 85px; object-fit: contain; cursor: pointer;"
+       onclick="openPdbViewer('${d.pdb_id}')">
+  <br>
+  <button type="button" class="btn btn-outline-primary btn-sm py-0 px-2 mt-1"
+          style="font-size: 12px;"
+          onclick="openPdbViewer('${d.pdb_id}')">
+    View PDB (${d.pdb_id})
+  </button>
+</td>
           <td>
             <div class="fw-semibold">${d.virus_name}</div>
             <span class="badge bg-light text-primary border mt-1">${d.family}</span>
