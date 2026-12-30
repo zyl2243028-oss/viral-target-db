@@ -429,15 +429,37 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       if (typeof updateCategoryCounts === "function") updateCategoryCounts();
-      if (typeof renderTabs === "function") renderTabs();
-      if (typeof filterData === "function") {
-        filterData();
-      } else if (typeof renderTable === "function") {
-        renderTable(data);
-      }
-    })
-    .catch(function (err) {
-      console.error("自动加载 data/rdrp_55.json 失败：", err);
+        if (typeof renderTabs === "function") renderTabs();
+        if (typeof filterData === "function") {
+          filterData();
+        } else if (typeof renderTable === "function") {
+          renderTable(data);
+        }
+
+        // ===== 粘贴在这里：接收来自 home.html 的 URL 参数并自动过滤 =====
+        const urlParams = new URLSearchParams(window.location.search);
+        const paramFamily = urlParams.get("family");
+        const paramQuery = urlParams.get("q");
+        const searchBox = document.getElementById("globalSearch");
+
+        if (paramFamily) {
+          const famSelect = document.getElementById("familyFilter");
+          if (famSelect) {
+            famSelect.value = paramFamily;
+          } else if (searchBox) {
+            searchBox.value = paramFamily;
+          }
+          if (typeof filterData === "function") filterData();
+          else if (typeof renderTable === "function") renderTable();
+        } else if (paramQuery && searchBox) {
+          searchBox.value = paramQuery;
+          if (typeof filterData === "function") filterData();
+          else if (typeof renderTable === "function") renderTable();
+        }
+        // ================================================================
+      })
+      .catch(function (err) {
+        console.error("自动加载 data/rdrp_55.json 失败：", err);
     });
 });
 </script>
